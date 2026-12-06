@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+import re
+import sys
+
+content = sys.stdin.read()
+parts = re.split(r'(?m)^(?=\[)', content, maxsplit=1)
+head = re.sub(r'(?m)^\s*(?:approval_policy|approvals_reviewer)\s*=.*\n?', '', parts[0])
+sys.stdout.write('approval_policy = "on-request"\napprovals_reviewer = "auto_review"\n' + head + ''.join(parts[1:]))

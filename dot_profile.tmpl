@@ -30,6 +30,6 @@ if [ "$interactive_shell" = 1 ]; then
     fi
 
     if [ -e /etc/wsl.conf ] && [ -x "$HOME/scripts/startup_wsl.sh" ]; then
-        bash "$HOME/scripts/startup_wsl.sh"
+        . "$HOME/scripts/startup_wsl.sh"
     fi
 fi

@@ -1,6 +1,8 @@
 # chezmoi configuration template
 # This file is processed by chezmoi and placed at ~/.config/chezmoi/chezmoi.toml
 
+sourceDir = {{ .chezmoi.sourceDir | quote }}
+
 [diff]
     pager = "cat"
 

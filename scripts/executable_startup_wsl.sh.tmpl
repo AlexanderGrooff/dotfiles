@@ -1,15 +1,23 @@
 #!/usr/bin/env bash
 # This file is managed by chezmoi. Do not edit directly. Source: {{ .chezmoi.sourceFile }}
 
-set -x
-
 if [ ! -e /etc/wsl.conf ]; then
   echo "You're not running WSL!"
-  exit 2
+  return 2 2>/dev/null || exit 2
 fi
 
-sudo systemctl restart user@1000
-sudo systemctl restart tailscaled
-eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/byte
-systemctl restart --user syncthing
+# PAM starts the user manager for this login. Restarting it here kills every
+# process in the user's session, including other Codex sessions.
+if ! systemctl is-active --quiet tailscaled; then
+  sudo systemctl start tailscaled
+fi
+
+# This file is sourced from .profile so the agent environment reaches the shell.
+if [ -z "${SSH_AUTH_SOCK:-}" ] || ! ssh-add -l >/dev/null 2>&1; then
+  eval "$(ssh-agent -s)"
+fi
+ssh-add "$HOME/.ssh/byte"
+
+if ! systemctl --user is-active --quiet syncthing; then
+  systemctl --user start syncthing
+fi
