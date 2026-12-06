@@ -2,7 +2,8 @@
 # ~/.bash.d is sourced from a private repo containing machine/company-specific
 # shell snippets that must not appear in the public dotfiles repo.
 
-{{- if stat (joinPath .chezmoi.homeDir ".bash.d") }}
+{{- /* Presence of the private repo's config opts this machine into managing it. */ -}}
+{{- if stat (joinPath .chezmoi.homeDir ".bash.d" "bead-dispatcher-config.yaml") }}
 [".bash.d"]
     type = "git-repo"
     url = "git@gitlab-infra.is.adyen.com:alexandergr/bash.d.git"
